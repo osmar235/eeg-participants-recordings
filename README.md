@@ -38,3 +38,18 @@ data keep their own license (CC-BY-SA 4.0) and are not redistributed here.
 After scripts 01 to 06, run .venv/Scripts/python.exe check_cv.py from the repository root. See D079 in [the decision log](DECISIONS.md). The diagnostic compares 60 original fits with fold specific scaling. The first ten paired draws gave mean MAE differences (five recordings minus one, years) of +0.020, +0.024 and -0.002 with original scaling and -0.058, +0.057 and -0.025 after rescaling at N = 100, 200 and 400. These small subsets do not estimate the full experiment.
 
 The historical table4_model_comparison.tsv corresponds to manuscript Table 5. For the reference model itself read its participant equivalent as N. Independent resampling in script 17 produced artificial intervals for that identity. Local paths and a participant identifier have been redacted from the log.
+
+## Scaling sensitivity (Table S6)
+
+[Paired gains and pointwise intervals](reference/foldscale/contrasts.tsv) | [Participant equivalents](reference/foldscale/people_equivalent.tsv) | [Penalty choices](reference/foldscale/penalties.tsv) | [Minutes to target](reference/foldscale/minutes.tsv) | [Break-even costs](reference/foldscale/cost.tsv)
+
+After the main run, use the same environments from the repository root. Start with an empty sandbox/foldscale directory. Script 36 caches completed fits there for resuming an interrupted run. Use a fresh directory by moving the prior run aside if any inputs, software or options change. The cache and predictions must remain local.
+
+```powershell
+.\.venv-dl\Scripts\python.exe scripts\36_fold_scaling.py
+$env:OPENBLAS_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe scripts\31_uncertainty.py --in-root sandbox/foldscale --out-root sandbox/foldscale
+.\.venv\Scripts\python.exe scripts\37_compare_scaling.py
+```
+
+Compare sandbox/foldscale/comparison with reference/foldscale. The original and sensitivity estimates use the suffixes orig and fold. The direction columns equal 1 for intervals above zero, -1 for intervals below zero and 0 otherwise. Gains favor the first design when positive. In the equivalent table, interval endpoints are in participants. Divide them by n for per-participant intervals and consult the censor flags before interpretation. Infinite break-even cost means that no finite recruitment cost favored five recordings at that point estimate. See D080 for scope.

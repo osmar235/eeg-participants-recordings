@@ -1114,3 +1114,9 @@ Entries are never deleted or renumbered.
 
 * 2026-12-23. Retain the original analyses. In Table 5 display the reference equivalent as N by definition. Script 17 resampled the two inputs independently even for the same model. The archived historical table preserves these intervals for traceability.
 * Report the shared scaling in inner validation. The post hoc diagnostic in check_cv.py repeats the first ten script 06 draws for each combination of N = 100, 200, 400 and K = 1, 5 with fold specific scaling. Penalty selection changed in 23 of 60 fits. This check covers only Tier 1 age prediction with resting state at test.
+
+## D080 Full fold-specific scaling sensitivity analysis
+
+* 2026-12-23. Post hoc extension of D079. Retain the original analysis for comparison. Script 36 repeats all 6,600 task indicator fits of script 30, with the original grouped folds, penalty grid, training draws and test participants. Fit scales only on the training part of each fold. Refit with the selected penalty on the whole training sample. Tier 2 shares each eigendecomposition across targets because the original fold seeds coincide. Computation uses float64.
+* Repeat script 31 in the separate sensitivity directory with 2,000 replicates per scheme. Script 37 compares predictions, interval endpoints, equivalent participants and recording costs. Report gains as reductions in MAE or increases in AUC. The separate resting state learning curves, alternative alignment and neural networks were outside this diagnostic.
+* The penalty changed in 2,345 fits. Of 456 pointwise paired intervals, 35 excluded zero only with fold-specific scaling and nine only with the original procedure. None excluded zero in opposite directions. At N = 400, five recordings improved age prediction under both test conditions with fold-specific scaling. Costs and small differences are sensitive to the procedure. The ranking by training minutes in Tier 1 question 1 was unchanged.
