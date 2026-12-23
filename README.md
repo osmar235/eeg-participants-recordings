@@ -1,6 +1,12 @@
 # More Participants or More Recordings per Participant? Quantifying the Tradeoff in EEG Machine Learning
  
-[Archived analysis code and results, version 1.0.0 (DOI 10.5281/zenodo.25552342)](https://doi.org/10.5281/zenodo.25552342)
+## Version 1.1.0
+
+[Print figures in PDF and PNG](figures/) | [Revised results](reference/revised/) | [Scaling comparisons](reference/foldscale/)
+
+This release includes the reproducibility supplement. For the manuscript use the within-fold task indicator estimates in reference/foldscale (suffix fold), the corrected [recruitment thresholds](reference/revised/25_cost_model/break_even.tsv), [deployment costs](reference/revised/32_deployment_cost/deployment.tsv), [complete-case accuracy](reference/revised/33_complete_case/accuracy.tsv) and [Table S6](reference/revised/supplement_S6.csv). Acquisition times are held at their observed means and intervals use paired participant equivalents. Infinite recruitment thresholds mean no finite cost favors the longer training protocol. The example at 80 EEG minutes is available for [original](reference/revised/25_cost_model/c80_original.tsv) and [corrected](reference/revised/25_cost_model/c80_fold.tsv) scaling.
+
+The files under reference/outputs are historical. [Version 1.0.0](https://doi.org/10.5281/zenodo.25552342) preserves the earlier release.
 
 Analysis scripts for Tatiana Okubo Rocha Pinho and Osmar Pinto Neto. Browse [aggregate results](reference/outputs/) without downloading EEG. Script 31 reports uncertainty, script 32 deployment costs, script 33 complete cases, script 34 training budgets and script 35 training schedules. Script 26 assembles tables and figures. Its historical numbering can differ from the paper.
 
@@ -55,3 +61,16 @@ $env:OPENBLAS_NUM_THREADS = '1'
 ```
 
 Compare sandbox/foldscale/comparison with reference/foldscale. The original and sensitivity estimates use the suffixes orig and fold. The direction columns equal 1 for intervals above zero, -1 for intervals below zero and 0 otherwise. Gains favor the first design when positive. In the equivalent table, interval endpoints are in participants. Divide them by n for per-participant intervals and consult the censor flags before interpretation. Infinite break-even cost means that no finite recruitment cost favored five recordings at that point estimate. See D080 for scope.
+
+## Revised figure assembly
+
+After the main run and the scaling sensitivity commands above, run the following from the repository root in order. Individual data, predictions and intermediate files remain local.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_revision.py
+.\.venv\Scripts\python.exe scripts\38_revised_costs.py --fold-root sandbox/foldscale --out-root sandbox/r9
+.\.venv\Scripts\python.exe scripts\complete_cases_revision.py
+.\.venv\Scripts\python.exe scripts\39_print_figures.py
+```
+
+Script 39 uses script 26 with a print layout and writes to sandbox/print/26_manuscript_figures. The diagram in Figure 1 is schematic. The other twelve plots check the coordinates of the lines, points, intervals and bands before and after layout. The print manifest identifies the input hashes. Source tables 2 and 3 correspond to manuscript Tables 3 and 4. Out-of-grid estimates appear as bounds in the manuscript. Figure 6, Figure S1 and the separate resting state learning curves retain their original scaling. ShallowNet scores are unchanged. The table names in the archived original release follow the earlier numbering.
