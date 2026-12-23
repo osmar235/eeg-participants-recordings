@@ -1,5 +1,7 @@
 # More Participants or More Recordings per Participant? Quantifying the Tradeoff in EEG Machine Learning
  
+[Archived analysis code and results, version 1.0.0 (DOI 10.5281/zenodo.25552342)](https://doi.org/10.5281/zenodo.25552342)
+
 Analysis scripts for Tatiana Okubo Rocha Pinho and Osmar Pinto Neto. Browse [aggregate results](reference/outputs/) without downloading EEG. Script 31 reports uncertainty, script 32 deployment costs, script 33 complete cases, script 34 training budgets and script 35 training schedules. Script 26 assembles tables and figures. Its historical numbering can differ from the paper.
 
 ## Full analysis on Windows
