@@ -2,6 +2,8 @@
  
 ## Version 1.1.0
 
+[Zenodo archive for this release (DOI 10.5281/zenodo.25553561)](https://doi.org/10.5281/zenodo.25553561)
+
 [Print figures in PDF and PNG](figures/) | [Revised results](reference/revised/) | [Scaling comparisons](reference/foldscale/)
 
 This release includes the reproducibility supplement. For the manuscript use the within-fold task indicator estimates in reference/foldscale (suffix fold), the corrected [recruitment thresholds](reference/revised/25_cost_model/break_even.tsv), [deployment costs](reference/revised/32_deployment_cost/deployment.tsv), [complete-case accuracy](reference/revised/33_complete_case/accuracy.tsv) and [Table S6](reference/revised/supplement_S6.csv). Acquisition times are held at their observed means and intervals use paired participant equivalents. Infinite recruitment thresholds mean no finite cost favors the longer training protocol. The example at 80 EEG minutes is available for [original](reference/revised/25_cost_model/c80_original.tsv) and [corrected](reference/revised/25_cost_model/c80_fold.tsv) scaling.
