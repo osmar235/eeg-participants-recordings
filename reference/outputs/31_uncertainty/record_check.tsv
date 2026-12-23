@@ -1,0 +1,20 @@
+check	reference	n_compared	max_abs_diff
+ridge tier1 age a	08_exchange_rate/people_equivalent.tsv	24	1.3585577107733116e-11
+ridge tier1 sex a	12_sex_exchange_rate/people_equivalent.tsv	24	5.343281372915953e-12
+ridge tier1 sex b protocol C	12_sex_exchange_rate/people_equivalent_protocol.tsv	24	9.322320693172514e-12
+ridge tier2 age a random	29_exchange_rate_tier2/people_equivalent.tsv	30	6.252776074688882e-12
+ridge tier2 age a passive	29_exchange_rate_tier2/people_equivalent.tsv	6	8.071765478234738e-12
+ridge tier2 age a active	29_exchange_rate_tier2/people_equivalent.tsv	6	2.034994395216927e-11
+ridge tier2 age b random	29_exchange_rate_tier2/people_equivalent.tsv	30	1.659827830735594e-11
+ridge tier2 age b passive	29_exchange_rate_tier2/people_equivalent.tsv	6	3.524291969370097e-12
+ridge tier2 age b active	29_exchange_rate_tier2/people_equivalent.tsv	6	6.821210263296962e-13
+shallownet age a	24_deep_exchange_rate/people_equivalent.tsv	24	1.3642420526593924e-12
+shallownet age b protocol C	24_deep_exchange_rate/people_equivalent_protocol.tsv	24	3.296918293926865e-12
+ridge tier2 sex a random	29_exchange_rate_tier2/people_equivalent.tsv	30	7.16227077646181e-12
+ridge tier2 sex a passive	29_exchange_rate_tier2/people_equivalent.tsv	6	1.4779288903810084e-12
+ridge tier2 sex a active	29_exchange_rate_tier2/people_equivalent.tsv	6	1.9326762412674725e-12
+ridge tier2 sex b random	29_exchange_rate_tier2/people_equivalent.tsv	30	7.844391802791506e-12
+ridge tier2 sex b passive	29_exchange_rate_tier2/people_equivalent.tsv	6	2.1600499167107046e-12
+ridge tier2 sex b active	29_exchange_rate_tier2/people_equivalent.tsv	6	4.604316927725449e-12
+shallownet sex a	24_deep_exchange_rate/people_equivalent.tsv	24	5.8548721426632255e-12
+shallownet sex b protocol C	24_deep_exchange_rate/people_equivalent_protocol.tsv	24	1.3528733688872308e-11

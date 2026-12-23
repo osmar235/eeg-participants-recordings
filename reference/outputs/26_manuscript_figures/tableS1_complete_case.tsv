@@ -1,0 +1,5 @@
+tier	set	n_complete	n_incomplete	age_mean_complete_incomplete	age_smd	female_pct_complete_incomplete	rest_minutes_smd	release_cramers_v	R10_pct_complete_incomplete
+tier1	test	445	155	10.3 / 10.2	0.02	35 / 34	0.13	0.32	10 / 34
+tier1	training pool	1600	463	10.4 / 9.9	0.15	35 / 32	0.16	0.36	11 / 36
+tier2	test	274	326	10.5 / 10.1	0.12	33 / 36	0.03	0.47	3 / 28
+tier2	training pool	1001	1062	10.7 / 10.0	0.20	36 / 33	0.09	0.47	3 / 29

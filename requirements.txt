@@ -1,0 +1,10 @@
+# Analysis dependencies (decision D012). Minimum versions only; the exact versions of record
+# are frozen in requirements.lock.txt, created once with:
+#   .\.venv\Scripts\python.exe -m pip freeze > requirements.lock.txt
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+pyyaml>=6.0
+scikit-learn>=1.5
+matplotlib>=3.9
+mne>=1.8

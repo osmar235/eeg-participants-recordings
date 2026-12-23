@@ -1,0 +1,43 @@
+model	target	n	studies	mean_central95	people_equivalent
+Ridge, spectra, 129 ch	age	50	100	2.45 (2.16 to 2.77)	50 (42 to 59)
+Ridge, spectra, 129 ch	age	200	100	2.08 (1.89 to 2.73)	200 (161 to 239)
+Ridge, spectra, 129 ch	age	1000	100	1.72 (1.68 to 1.77)	1000 (956 to 1000)
+Ridge, spectra, 129 ch	sex	50	100	0.778 (0.377 to 0.848)	50 (34 to 68)
+Ridge, spectra, 129 ch	sex	200	100	0.860 (0.829 to 0.885)	200 (184 to 225)
+Ridge, spectra, 129 ch	sex	1000	100	0.913 (0.903 to 0.928)	1000 (949 to 1000), above grid
+ShallowNet, 280 ep	age	50	30	2.19 (2.00 to 2.50)	128 (97 to 165)
+ShallowNet, 280 ep	age	200	30	1.88 (1.79 to 1.99)	419 (382 to 458)
+ShallowNet, 280 ep	age	1000	30	1.65 (1.62 to 1.67)	1000 (1000 to 1000), above grid
+ShallowNet, 280 ep	sex	50	30	0.854 (0.810 to 0.886)	175 (146 to 211)
+ShallowNet, 280 ep	sex	200	30	0.895 (0.874 to 0.913)	583 (510 to 655)
+ShallowNet, 280 ep	sex	1000	30	0.927 (0.918 to 0.934)	1000 (1000 to 1000), above grid
+ShallowNet, 35 ep	age	50	200	2.21 (2.04 to 2.42)	120 (99 to 141)
+ShallowNet, 35 ep	age	200	200	1.95 (1.84 to 2.05)	324 (296 to 350)
+ShallowNet, 35 ep	age	1000	200	1.76 (1.73 to 1.80)	770 (738 to 800)
+ShallowNet, 35 ep	sex	50	200	0.848 (0.804 to 0.883)	157 (139 to 173)
+ShallowNet, 35 ep	sex	200	200	0.890 (0.867 to 0.906)	503 (466 to 539)
+ShallowNet, 35 ep	sex	1000	200	0.921 (0.914 to 0.927)	1000 (1000 to 1000), above grid
+Ridge, covariance, 19 ch	age	50	100	2.58 (2.33 to 2.88)	30 (25 to 36)
+Ridge, covariance, 19 ch	age	200	100	2.18 (2.06 to 2.34)	135 (115 to 159)
+Ridge, covariance, 19 ch	age	1000	100	1.83 (1.78 to 1.89)	497 (478 to 531)
+Ridge, covariance, 19 ch	sex	50	100	0.848 (0.790 to 0.889)	154 (132 to 175)
+Ridge, covariance, 19 ch	sex	200	100	0.889 (0.865 to 0.905)	490 (455 to 527)
+Ridge, covariance, 19 ch	sex	1000	100	0.918 (0.909 to 0.924)	1000 (1000 to 1000), above grid
+Ridge, spectra, 19 ch	age	50	100	2.53 (2.24 to 2.83)	36 (30 to 43)
+Ridge, spectra, 19 ch	age	200	100	2.13 (1.93 to 2.70)	164 (132 to 206)
+Ridge, spectra, 19 ch	age	1000	100	1.75 (1.70 to 1.79)	858 (824 to 894)
+Ridge, spectra, 19 ch	sex	50	100	0.741 (0.373 to 0.812)	28 (20 to 42)
+Ridge, spectra, 19 ch	sex	200	100	0.831 (0.803 to 0.855)	111 (95 to 130)
+Ridge, spectra, 19 ch	sex	1000	100	0.902 (0.889 to 0.912)	710 (677 to 743)
+Deep4Net, reference rate	age	50	20	3.26 (2.43 to 5.49)	20 (20 to 20), below grid
+Deep4Net, reference rate	age	200	20	3.11 (1.92 to 4.08)	20 (20 to 20), below grid
+Deep4Net, reference rate	age	1000	20	1.88 (1.60 to 2.45)	420 (272 to 804)
+Deep4Net, reference rate	sex	50	20	0.812 (0.715 to 0.849)	81 (59 to 109)
+Deep4Net, reference rate	sex	200	20	0.883 (0.866 to 0.898)	400 (334 to 482)
+Deep4Net, reference rate	sex	1000	20	0.928 (0.920 to 0.933)	1000 (1000 to 1000), above grid
+Deep4Net, selected rate	age	50	20	3.05 (2.57 to 4.10)	20 (20 to 20), below grid
+Deep4Net, selected rate	age	200	20	2.81 (1.87 to 3.90)	20 (20 to 33), below grid
+Deep4Net, selected rate	age	1000	20	1.89 (1.58 to 2.37)	401 (250 to 711)
+Deep4Net, selected rate	sex	50	20	0.759 (0.573 to 0.857)	37 (20 to 72)
+Deep4Net, selected rate	sex	200	20	0.866 (0.791 to 0.890)	235 (157 to 352)
+Deep4Net, selected rate	sex	1000	20	0.921 (0.900 to 0.934)	1000 (1000 to 1000), above grid

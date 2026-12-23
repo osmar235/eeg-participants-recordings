@@ -1,0 +1,12 @@
+source	task	reason	n
+exclusions05	DespicableMe	BDF or events file missing	17
+exclusions05	DespicableMe	channel set differs from first recording	1
+exclusions05	DiaryOfAWimpyKid	BDF or events file missing	20
+exclusions05	DiaryOfAWimpyKid	channel set differs from first recording	1
+exclusions05	FunwithFractals	BDF or events file missing	19
+exclusions05	FunwithFractals	channel set differs from first recording	1
+exclusions05	RestingState	channel set differs from first recording	2
+exclusions05	RestingState	seconds below minimum	17
+exclusions05	ThePresent	BDF or events file missing	21
+exclusions27	contrastChangeDetection	some of 3 runs on disk	3
+exclusions27	surroundSupp	some of 2 runs on disk	10

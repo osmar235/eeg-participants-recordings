@@ -1,0 +1,15 @@
+# Deep network environment (decision D047), Python 3.12, folder .venv-dl (not in git).
+# Install order matters on Windows: PyTorch and torchaudio come from the CUDA 12.8 index FIRST,
+# so that braindecode does not pull CPU only builds from PyPI:
+#   .\.venv-dl\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   .\.venv-dl\Scripts\python.exe -m pip install -r requirements-dl.txt
+# Exact versions of record are frozen in requirements-dl.lock.txt:
+#   .\.venv-dl\Scripts\python.exe -m pip freeze | Set-Content -Encoding ascii requirements-dl.lock.txt
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+pyyaml>=6.0
+scikit-learn>=1.5
+matplotlib>=3.9
+mne>=1.11
+braindecode>=1.0

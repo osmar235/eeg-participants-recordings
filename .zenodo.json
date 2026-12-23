@@ -1,0 +1,21 @@
+{
+  "title": "More Participants or More Recordings per Participant? Quantifying the Tradeoff in EEG Machine Learning (analysis code)",
+  "upload_type": "software",
+  "description": "Scripts and aggregate reference results for learning curves, recording protocols and acquisition costs in HBN-EEG. Code under MIT and tables under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Pinho, Tatiana Okubo Rocha"
+    },
+    {
+      "name": "Pinto Neto, Osmar"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "EEG",
+    "machine learning",
+    "sample size",
+    "Healthy Brain Network"
+  ],
+  "version": "1.0.0"
+}

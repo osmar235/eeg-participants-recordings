@@ -1,0 +1,266 @@
+# Single source of truth for all analysis settings.
+# Changing any value here is a decision: log it in DECISIONS.md.
+
+project: paper_ai_sample_size
+seed: 20261003
+
+paths:
+  # Data paths are relative to the data root (D013): the folder named in the environment
+  # variable PHYSIOML_DATA_ROOT if it is set, otherwise data/ inside the repository.
+  hbn_metadata: raw/hbn_metadata           # shallow clones of the OpenNeuro mirrors (D008)
+  hbn_l100: raw/hbn_l100                   # 100 Hz BDF releases (D009)
+  # Paths inside the repository
+  checksums: data/checksums
+  outputs: outputs
+
+hbn:
+  # Release to OpenNeuro accession (verified 2026-10-03). ds005513 is not part of HBN-EEG.
+  releases:
+    R1: ds005505
+    R2: ds005506
+    R3: ds005507
+    R4: ds005508
+    R5: ds005509
+    R6: ds005510
+    R7: ds005511
+    R8: ds005512
+    R9: ds005514
+    R10: ds005515
+    R11: ds005516
+
+inventory:
+  # Event values counted as trial markers per task (D015). Regular expressions on the
+  # events.tsv "value" column. Counting only; validity rules are a later decision.
+  trial_markers:
+    contrastChangeDetection: "^(left|right)_target$"
+    surroundSupp: "^stim_ON$"
+    symbolSearch: "^trialResponse$"
+    seqLearning6target: "^dot_no\\d+_ON$"
+    seqLearning8target: "^dot_no\\d+_ON$"
+    RestingState: "^instructed_to(Open|Close)Eyes$"
+  # Thresholds for "participants with at least k trial markers in a task"
+  min_trials_grid: [10, 25, 50, 75, 100, 125]
+
+features_rest:
+  # Script 03 (D021, D026). All values Proposed until the run of record.
+  conditions:
+    eyes_open:   {event: instructed_toOpenEyes,  nominal_s: 20}
+    eyes_closed: {event: instructed_toCloseEyes, nominal_s: 40}
+  skip_after_instruction_s: 2.0   # discard the transition after each instruction
+  min_seconds: {eyes_open: 45, eyes_closed: 95}   # about half of the nominal usable time
+  reference: average
+  welch_window_s: 2.0             # 0.5 Hz resolution
+  welch_overlap: 0.5
+  welch_average: median           # robust to transient artifacts
+  fmin: 1.0
+  fmax: 40.0
+  log_floor: 1.0e-20              # added before log10 to avoid log of zero
+
+task_diversity:
+  # Scripts 05 and 06 (D029 to D035). Values Proposed until the runs of record.
+  tier: tier1
+  tiers:
+    tier1: [RestingState, DespicableMe, DiaryOfAWimpyKid, FunwithFractals, ThePresent]
+    tier2: [RestingState, DespicableMe, DiaryOfAWimpyKid, FunwithFractals, ThePresent,
+            surroundSupp, contrastChangeDetection]
+  availability_order: [RestingState, DiaryOfAWimpyKid, ThePresent, FunwithFractals, DespicableMe,
+                       surroundSupp, contrastChangeDetection, symbolSearch]
+  # Task period for the shared features (D034)
+  movie_tasks: [DespicableMe, DiaryOfAWimpyKid, FunwithFractals, ThePresent]
+  movie_start: video_start
+  movie_stop: video_stop
+  min_seconds: {RestingState: 140, movie: 60}
+  n_grid: [25, 50, 100, 200, 400, 800]
+  k_grid: [1, 2, 3, 5]          # tasks per training person; resting state always included
+  n_resamples: 50               # D035 (at least 30, D023)
+  inner_folds: 5                # person grouped selection of the ridge strength (D031)
+  alignments: [indicator, taskwise_z]   # D036: how recordings from different tasks are aligned
+  collapse_alpha: 1.0e6         # D037: chosen ridge strength at or above this = collapse to the mean
+  collapse_pred_sd_ratio: 0.1   # D037 check: SD of test predictions below 10 percent of SD of test ages
+  bootstrap: 2000               # D038: bootstrap replicates for people equivalents and intervals
+  mae_targets: [2.3, 2.2, 2.1, 2.0, 1.9, 1.8]   # D038: accuracy levels for minutes needed
+
+age_coverage:
+  # Script 09 (D040). Training windows in years, [low, high); test always the full 04 test set.
+  windows:
+    full: [5, 22]
+    train_10_17: [10, 17]
+    train_5_10: [5, 10]
+  n_grid: [50, 100, 200, 400]
+  n_resamples: 50
+  test_bands: [5, 7, 10, 13, 17, 22]   # band edges for reporting test error by age
+
+sex_target:
+  # Scripts 10 and 11 (D042). Same people, features, test set and models as for age.
+  positive_class: F               # coded 1; M coded 0
+  auc_targets: [0.75, 0.80, 0.85, 0.88, 0.90]   # D043: AUC levels for minutes needed
+  # Classifier: ridge regression on the 0/1 label (least squares classifier), so the model family
+  # and the regularization selection are identical to the age analyses.
+
+consistency:
+  # Script 13 (D044): per recording predictions for the mechanism analysis
+  n_grid: [200, 800]
+  n_resamples: 20
+  k: 5
+  alignment: indicator
+
+covariance:
+  # Scripts 15 and 16 (D046). Filterbank covariance, log Euclidean mapping, ridge.
+  # 19 channel subset: common approximations of 10-20 positions on the EGI HydroCel 129 net
+  channels: [E22, E9, E33, E24, E11, E124, E122, E45, E36, Cz, E104, E108, E58, E52, E62, E92, E96, E70, E83]
+  channel_labels: [Fp1, Fp2, F7, F3, Fz, F4, F8, T7, C3, Cz, C4, T8, P7, P3, Pz, P4, P8, O1, O2]
+  bands: [[1, 4], [4, 8], [8, 10], [10, 13], [13, 20], [20, 30], [30, 40]]
+  shrinkage: ledoit_wolf
+
+deep:
+  # Scripts 18 and 19 (D047 to D049). Values Proposed until the runs of record.
+  window_s: 4.0                  # non overlapping windows from the eyes open and eyes closed segments
+  scale_uv: 50.0                 # signals in microvolts divided by this constant (amplitude kept)
+  clip: 20.0                     # after scaling, values clipped to plus or minus this (artifacts)
+  architecture: shallow          # braindecode ShallowFBCSPNet
+  n_resamples: 10                # first 10 resamples of each N from script 04 subsets
+  seeds: [1, 2]                  # two random starts per subset (D024)
+  targets: [age, sex]
+  epochs: 35
+  batch_size: 256
+  lr: 0.000625                   # braindecode reference value for ShallowFBCSPNet
+  weight_decay: 0.0
+  # Channels: the 19 channel subset of section covariance
+  deep4:                         # Deep4Net settings (D051); pooling 2 so four blocks fit 400 samples
+    pool_time_length: 2
+    pool_time_stride: 2
+
+cost_model:
+  # Script 25 (D030, D058): fixed cost of one person, in minutes of recording, for the cost ratio table
+  person_cost_minutes: [0, 15, 30, 60, 120, 240, 480]
+
+tier2:
+  # Scripts 27 to 29 (D032, D061 to D063): Tier 1 plus the two active tasks
+  tasks: [RestingState, DespicableMe, DiaryOfAWimpyKid, FunwithFractals, ThePresent, surroundSupp,
+          contrastChangeDetection]
+  active_tasks:                  # task period (D061): block start to last task event plus end_pad_s
+    surroundSupp:
+      block_start: "^surroundSuppB[0-9]+_start$"
+      own_events: [stim_ON, fixpoint_ON]
+      end_pad_s: 2.4             # stimulus duration
+    contrastChangeDetection:
+      block_start: "^contrastChangeB[0-9]+_start$"
+      own_events: [contrastTrial_start, left_target, right_target, left_buttonPress, right_buttonPress]
+      end_pad_s: 2.0
+  neutral_events: ["break cnt", boundary, "9999"]   # neither end a block nor count as task events
+  min_seconds: 60                # summed over a person's runs, as for the movies
+  max_missing_share: 0.02        # D064: stop if more recordings than this lack runs on disk
+  n_grid: [25, 50, 100, 200, 400, 800]
+  k_grid: [1, 2, 3, 5, 7]        # random design: resting state plus K minus 1 tasks drawn at random
+  fixed_k: 3                     # fixed design: rest + 2 movies (passive) against rest + 2 active tasks
+  n_resamples: 50
+  alignment: indicator           # D036: the two alignments agreed in Tier 1
+
+figures:
+  # Script 26 (D059): which slices of the outputs of record the manuscript figures and tables show
+  alignment: indicator           # task alignment shown in the main figures (D036; the other in supplements)
+  cost_n: 200                    # training people for the cost model figure
+  coverage_n: 400                # training people for the age coverage figure
+  table_n: [100, 200, 400]       # N shown in the exchange rate table
+  table3_n: [50, 200, 1000]      # N shown in the model comparison table
+
+deep_tasks:
+  # Scripts 22 to 24 (D055 to D057): ShallowNet (settings of section deep) on the task diversity design
+  # of script 06; windows cut as in section deep (D048) from every Tier 1 recording (script 22)
+  n_resamples: 30                # first 30 resamples of every (N, K) of script 06 (D023: at least 30)
+  seeds: [1]                     # one random start per training set; K arms share initial weights
+  targets: [age, sex]
+
+model_comparison:
+  # Script 17 (D050, D052): deep network result folders, relative to outputs; missing ones are skipped
+  deep_sources:
+    shallownet: 19_deep_learning_curves                    # first run of record, 10 resamples
+    shallownet_r100: 19_deep_learning_curves/shallow_r100
+    deep4net: 19_deep_learning_curves/deep4_r10
+    deep4net_tuned: 19_deep_learning_curves/deep4_tuned   # D053
+    shallownet_e70: 19_deep_learning_curves/shallow_e70     # D074
+    shallownet_e140: 19_deep_learning_curves/shallow_e140   # D074
+    shallownet_e280: 19_deep_learning_curves/shallow_e280   # D074
+
+deep_variants:
+  # Script 19 --variant NAME (D051): overrides of the deep section; outputs in 19_deep_learning_curves/NAME/
+  shallow_r100:
+    n_resamples: 100             # same depth as the ridge models
+  deep4_r10:
+    architecture: deep4
+    n_resamples: 10
+    lr: 0.01                     # braindecode reference values for Deep4Net
+    weight_decay: 0.0005
+  shallow_e70:                   # D074: ShallowNet learning curves with longer training
+    n_resamples: 30
+    seeds: [1]
+    epochs: 70
+  shallow_e140:
+    n_resamples: 30
+    seeds: [1]
+    epochs: 140
+  shallow_e280:
+    n_resamples: 30
+    seeds: [1]
+    epochs: 280
+  deep4_tuned:                   # D053: learning rate chosen inside each training set
+    architecture: deep4
+    n_resamples: 10
+    weight_decay: 0.0005
+    lr_grid: [0.01, 0.003, 0.001, 0.0003, 0.0001]
+    val_fraction: 0.2            # share of the training people held out for the choice (stratified on target)
+
+paper1:
+  task: RestingState            # D017
+  target: age                   # D017
+  conditions: [eyes_open, eyes_closed]   # D020
+  features: log_psd_per_channel          # D021, details pending
+  test_set_size: 600                     # D022
+  test_set_stratify: [age_bin, sex, release]   # D022, details pending
+  min_resamples: 30                      # D023
+  # N grid from the research plan, Step 3
+  n_grid: [20, 50, 100, 200, 500, 1000]
+  n_resamples: 100              # D023 (at least 30); 100 for ridge (D025)
+  test_age_bins: 5              # D022: age quantile bins for stratification
+  ridge_alphas: {log10_min: -3, log10_max: 7, n: 41}   # D025, selected on training data only
+  models: [ridge, deep_network]   # D024: ridge first (script 04), deep network second, same subsets
+
+uncertainty:
+  # Scripts 30 and 31 (D066, D067): per test person predictions and bootstrap schemes
+  bootstrap: 2000                # replicates per scheme (as task_diversity.bootstrap, D038)
+  censor_share: 0.025            # share of replicates outside the reference grid above which an interval is a bound
+  deep_source: 23_deep_task_diversity   # ShallowNet task experiment of record (metrics only)
+  prediction_sources:            # folders with fits.tsv, keys_<tier>.tsv, predictions_<tier>.npz; missing ones skipped
+    ridge_spectra: 30_ridge_predictions
+    shallownet_predictions: 23_deep_task_diversity/with_predictions     # D070, protocol of record
+    shallownet_steps_matched: 23_deep_task_diversity/steps_matched      # D070
+    shallownet_windows_matched: 23_deep_task_diversity/windows_matched  # D070
+
+deep_task_variants:
+  # Script 23 --variant NAME (D070): outputs in 23_deep_task_diversity/NAME/
+  with_predictions:              # the protocol of record, rerun to keep every test prediction and the duration matched test protocol (D071)
+    save_predictions: true
+  steps_matched:                 # every K arm gets the parameter updates of its K = 1 arm
+    steps: match_k1
+    save_predictions: true
+  windows_matched:               # per person the resting state window count, spread over the K recordings
+    windows: match_rest
+    save_predictions: true
+  rest_long:                     # D073: resting state only, with the updates of the K arm of record
+    data: rest_only
+    steps: match_k
+    save_predictions: true
+
+budget_control:
+  # Script 34 (D073): ShallowNet, recordings against training updates
+  record_source: 23_deep_task_diversity/with_predictions
+  rest_long_source: 23_deep_task_diversity/rest_long
+
+shallownet_schedule:
+  # Script 35 (D074): ShallowNet learning curves by training length; epochs -> script 19 folder
+  sources:
+    35: 19_deep_learning_curves/shallow_r100
+    70: 19_deep_learning_curves/shallow_e70
+    140: 19_deep_learning_curves/shallow_e140
+    280: 19_deep_learning_curves/shallow_e280
+  seed: 1                        # random start shared by every schedule (same initial weights)

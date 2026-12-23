@@ -1,0 +1,13 @@
+model	target	k	AUC 0.75	AUC 0.80	AUC 0.85	AUC 0.88	AUC 0.90	MAE 1.8	MAE 1.9	MAE 2.0	MAE 2.1	MAE 2.2	MAE 2.3
+Ridge	age	2						1.51	1.53	1.63	1.77	1.62	1.42
+Ridge	age	3						2.11	2.05	2.10	2.18	2.19	2.19
+Ridge	age	5						3.36	3.13	3.24	3.45	3.55	3.69
+Ridge	sex	2	1.05	1.40	1.17	1.42	1.35						
+Ridge	sex	3	below range	1.50	1.57	1.98	1.85						
+Ridge	sex	5	1.77	2.55	2.33	2.99	2.87						
+ShallowNet (35 epochs)	age	2						1.24	1.33	1.41	1.53	1.51	1.53
+ShallowNet (35 epochs)	age	3						1.64	1.83	1.92	2.07	2.04	1.97
+ShallowNet (35 epochs)	age	5						2.25	2.61	2.93	3.18	2.90	3.01
+ShallowNet (35 epochs)	sex	2	below range	below range	1.49	1.43	1.38						
+ShallowNet (35 epochs)	sex	3	below range	below range	1.93	1.87	1.89						
+ShallowNet (35 epochs)	sex	5	below range	below range	2.85	2.63	2.58						

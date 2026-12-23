@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software and the underlying HBN-EEG releases."
+title: "More Participants or More Recordings per Participant? Quantifying the Tradeoff in EEG Machine Learning (analysis code)"
+version: "1.0.0"
+type: software
+license: MIT
+authors:
+  - family-names: "Pinho"
+    given-names: "Tatiana Okubo Rocha"
+  - family-names: "Pinto Neto"
+    given-names: "Osmar"

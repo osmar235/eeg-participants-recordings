@@ -1,0 +1,5 @@
+tier	target	n	complete_vs_incomplete	share_training_sets_complete_better
+tier1	age	400	1.945 / 1.917	36%
+tier1	sex	400	0.885 / 0.886	48%
+tier2	age	400	1.828 / 2.034	100%
+tier2	sex	400	0.912 / 0.861	100%

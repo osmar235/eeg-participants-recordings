@@ -1,0 +1,13 @@
+model	target	n	k	B_training_recordings	C_whole_protocol	C_equal_test_minutes	deployment_break_even_per_training_person_c60
+Ridge	age	100	5	0.80 (0.48 to 1.11)	0.79 (0.48 to 1.16)		never
+Ridge	age	200	5	0.96 (0.71 to 1.32)	1.02 (0.74 to 1.58)		never (upper limit 2.4)
+Ridge	age	400	5	1.07 (0.75 to 1.43)	1.28 (0.87 to 1.88)		0.7 (0.0 to 4.2)
+Ridge	sex	100	5	1.64 (1.28 to 2.12)	3.57 (1.98 to 6.61)		14.3 (4.8 to 32.3)
+Ridge	sex	200	5	1.32 (1.03 to 1.73)	3.42 (1.81 to 4.00), censored		13.4 (3.8 to 16.8), censored
+Ridge	sex	400	5	1.37 (0.97 to 1.98)	2.00 (1.72 to 2.00), above grid		not estimable
+ShallowNet (35 epochs)	age	100	5	1.05 (0.76 to 1.65)	0.70 (0.48 to 1.02)	0.69 (0.48 to 1.01)	never
+ShallowNet (35 epochs)	age	200	5	1.39 (0.98 to 1.93)	0.76 (0.46 to 1.24)	0.75 (0.46 to 1.22)	never (upper limit 0.4)
+ShallowNet (35 epochs)	age	400	5	1.67 (0.94 to 2.00), censored	0.87 (0.56 to 1.84)	0.87 (0.56 to 1.81)	never (upper limit 4.0)
+ShallowNet (35 epochs)	sex	100	5	1.27 (0.92 to 1.83)	1.53 (0.88 to 2.81)	1.52 (0.87 to 2.82)	2.1 (0.0 to 9.7)
+ShallowNet (35 epochs)	sex	200	5	1.28 (0.94 to 1.92)	1.80 (0.99 to 4.00), censored	1.80 (0.99 to 4.00), censored	3.8 (0.0 to 16.8), censored
+ShallowNet (35 epochs)	sex	400	5	1.19 (0.83 to 2.00), censored	1.90 (0.86 to 2.00), censored	1.86 (0.84 to 2.00), censored	4.3 (0.0 to 4.9), censored

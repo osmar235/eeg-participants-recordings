@@ -1,0 +1,25 @@
+model	target	n	k	people_per_person	break_even_person_cost_minutes	largest_saving_pct
+Ridge	age	100	5	0.84 (0.53 to 1.12)	never	0
+ShallowNet, as run (35 epochs)	age	100	5	1.00 (0.75 to 1.44)	not priced	
+ShallowNet, recordings at equal updates	age	100	5	0.91 (0.46 to 1.18)		
+ShallowNet, rest trained as long	age	100	5	1.06 (0.76 to 1.50)		
+Ridge	age	200	5	0.96 (0.76 to 1.26)	never	0
+ShallowNet, as run (35 epochs)	age	200	5	1.28 (0.94 to 1.68)	not priced	
+ShallowNet, recordings at equal updates	age	200	5	0.92 (0.79 to 1.08)		
+ShallowNet, rest trained as long	age	200	5	1.43 (1.11 to 1.83)		
+Ridge	age	400	5	1.07 (0.80 to 1.38)	143 (24 to unbounded)	7
+ShallowNet, as run (35 epochs)	age	400	5	1.46 (0.95 to 2.00), censored	not priced	
+ShallowNet, recordings at equal updates	age	400	5	0.83 (0.67 to 0.99)		
+ShallowNet, rest trained as long	age	400	5	2.00 (1.63 to 2.00), above grid		
+Ridge	sex	100	5	1.43 (1.10 to 1.81)	21 (9 to 107)	30
+ShallowNet, as run (35 epochs)	sex	100	5	1.26 (0.96 to 1.73)	not priced	
+ShallowNet, recordings at equal updates	sex	100	5	1.13 (0.90 to 1.47)		
+ShallowNet, rest trained as long	sex	100	5	1.12 (0.90 to 1.43)		
+Ridge	sex	200	5	1.16 (0.93 to 1.45)	64 (20 to unbounded)	14
+ShallowNet, as run (35 epochs)	sex	200	5	1.31 (1.02 to 1.80)	not priced	
+ShallowNet, recordings at equal updates	sex	200	5	1.15 (0.95 to 1.41)		
+ShallowNet, rest trained as long	sex	200	5	1.12 (0.91 to 1.44)		
+Ridge	sex	400	5	1.10 (0.84 to 1.49)	107 (17 to unbounded)	9
+ShallowNet, as run (35 epochs)	sex	400	5	1.33 (0.96 to 2.00), censored	not priced	
+ShallowNet, recordings at equal updates	sex	400	5	1.05 (0.84 to 1.57)		
+ShallowNet, rest trained as long	sex	400	5	1.27 (0.97 to 1.90)		
